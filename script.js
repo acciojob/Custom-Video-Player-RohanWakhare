@@ -43,10 +43,9 @@ function skip() {
 
 // Update progress bar
 function handleProgress() {
-    if (!Number.isFinite(video.duration) || video.duration <= 0) {
-        progressBar.style.flexBasis = '0%';
-        return;
-    }
+    const percent = (video.currentTime / video.duration) * 100;
+    progressBar.style.flexBasis = `${percent}%`;
+}
 
     const percent = (video.currentTime / video.duration) * 100;
 
